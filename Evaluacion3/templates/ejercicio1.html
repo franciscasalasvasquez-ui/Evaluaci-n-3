@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario de Notas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 40px;
+            margin: 0;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        form {
+            background: white;
+            padding: 25px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 300px;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+
+        input[type="number"]:focus {
+            border-color: #4CAF50;
+            outline: none;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background-color: #45a049;
+            transform: scale(1.03);
+        }
+
+        .resultado {
+            margin-top: 25px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 300px;
+            text-align: center;
+        }
+
+        .resultado p {
+            font-size: 18px;
+            color: #333;
+            margin: 10px 0;
+        }
+
+        .aprobado {
+            color: #2e7d32;
+            font-weight: bold;
+        }
+
+        .reprobado {
+            color: #c62828;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Formulario de Notas</h1>
+
+    <form action="/ejercicio1" method="POST">
+        <label for="nota1">Nota 1:</label>
+        <input type="number" id="nota1" name="nota1" required>
+
+        <label for="nota2">Nota 2:</label>
+        <input type="number" id="nota2" name="nota2" required>
+
+        <label for="nota3">Nota 3:</label>
+        <input type="number" id="nota3" name="nota3" required>
+
+        <label for="asistencia">Asistencia (%):</label>
+        <input type="number" id="asistencia" name="asistencia" required>
+
+        <button type="submit">Enviar</button>
+    </form>
+
+    {% if promedio and estado %}
+    <div class="resultado">
+        <p>Promedio: <strong>{{ promedio }}</strong></p>
+
+        <p class="{% if estado == 'APROBADO' %}aprobado{% else %}reprobado{% endif %}">
+            Estado: {{ estado }}
+        </p>
+    </div>
+    {% endif %}
+
+</body>
+</html>
